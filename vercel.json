@@ -1,0 +1,36 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/blog/how-to-sell-on-ebay-2026",
+      "destination": "/blog/ebay-dropshipping-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/services/store-management",
+      "destination": "/services/ebay-store-management/",
+      "permanent": true
+    },
+    {
+      "source": "/services/amazon-to-ebay",
+      "destination": "/services/amazon-to-ebay-dropshipping/",
+      "permanent": true
+    },
+    {
+      "source": "/services/aliexpress-to-ebay",
+      "destination": "/services/aliexpress-to-ebay-dropshipping/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
