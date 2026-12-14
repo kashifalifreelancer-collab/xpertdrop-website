@@ -1,0 +1,67 @@
+XpertDrop — SEO Phase 1 deploy + Search Console steps
+======================================================
+Goal: rank xpertdrop.com for USA/UK sellers; blogging/SEO to onboard clients.
+Source plan: 02-90-day-content-plan.pdf (2 articles/week, 24 in 12 weeks,
+only AFTER real URLs + robots.txt + sitemap.xml + Search Console are live).
+
+WHAT WAS BUILT (16 real, indexable URLs)
+  /                                            Home
+  /services/                                   Services index
+  /services/ebay-dropshipping/                 eBay Dropshipping Partner
+  /services/amazon-to-ebay-dropshipping/       Amazon to eBay Dropshipping
+  /services/aliexpress-to-ebay-dropshipping/   AliExpress to eBay Dropshipping
+  /services/ebay-consultant/                   eBay Consultant
+  /services/amazon-consultant/                 Amazon Consultant
+  /services/ebay-store-management/             Store Management & Account Health
+  /services/amazon-ppc-analytics/              PPC, Advertising & Analytics
+  /how-dropshipping-works/                     How Dropshipping Works
+  /blog/                                       Blog index
+  /blog/ebay-dropshipping-automation/          Article (Kashif Athar, 12 Dec 2026)
+  /blog/ebay-dropshipping-starter-guide/       Article
+  /blog/amazon-aliexpress-to-ebay-dropshipping-models/  Article
+  /blog/ebay-listing-optimization/             Article
+  /contact/                                    Contact
+Each page has its own title, meta description, canonical, Open Graph/Twitter
+tags, H1, breadcrumb + Service/BlogPosting/FAQ schema where relevant,
+internal links (article -> 1 service + 2 related articles), named author +
+date on articles, and a WhatsApp CTA. No guaranteed-income claims.
+
+DEPLOY (GitHub -> Vercel, xpertdrop.com)
+  1. Unzip xpertdrop-website-seo.zip into the repo root
+     (github.com/kashifalifreelancer-collab/xpertdrop-website), replacing the
+     old single index.html. The zip root already contains index.html,
+     services/, blog/, how-dropshipping-works/, contact/, robots.txt,
+     sitemap.xml, vercel.json and assets/ (the two photos).
+  2. Commit and push; Vercel deploys automatically. No build command,
+     no rewrites needed — every URL is a real folder with index.html.
+  3. Verify live: https://www.xpertdrop.com/robots.txt and
+     https://www.xpertdrop.com/sitemap.xml open, and clicking Blog ->
+     an article shows /blog/<slug>/ in the address bar (not #blog).
+  4. Confirm www is the canonical host in Vercel (apex redirects to www),
+     matching the canonical tags and sitemap.
+
+GOOGLE SEARCH CONSOLE
+  1. search.google.com/search-console -> Add property -> Domain ->
+     xpertdrop.com. Copy the TXT record Google gives you.
+  2. Hostinger -> Domains -> xpertdrop.com -> DNS: add that TXT record
+     (host @). Wait for DNS, then click Verify in Search Console.
+  3. Sitemaps (left menu) -> submit: sitemap.xml
+  4. URL Inspection -> paste each key URL (home, /services/, /blog/,
+     the 4 articles, /services/ebay-dropshipping/) -> Request Indexing.
+  5. Also add the site to Bing Webmaster Tools and submit the same sitemap
+     (Bing feeds other search engines; free USA/UK impressions).
+  6. Weekly check (per 90-day plan): Week 2 all service + article URLs
+     indexed in the Pages report; fix any "Discovered - currently not
+     indexed". Week 4 first long-tail impressions. Week 8 first US/UK
+     clicks. Week 12 review top queries, plan months 4-6, start backlinks
+     (Fiverr/Upwork profiles, LinkedIn, guest posts).
+
+THEN PUBLISH (90-day plan)
+  2 articles/week for 12 weeks, Weeks 1-4 policy & account health first.
+  Every article: 1,200-2,000 words, one long-tail keyword in title/H1/first
+  100 words, 1 internal link to a service page + 2 to related articles,
+  FAQ block (3-5), named author + date, featured image with alt text,
+  WhatsApp CTA, no guaranteed-income claims. Each new article = a new
+  folder /blog/<slug>/index.html + one new <url> line in sitemap.xml.
+  Realistic timeline: indexing weeks 2-4, first long-tail USA/UK traffic
+  months 2-4, service-keyword movement months 4-8, stable leads months 8-12.
