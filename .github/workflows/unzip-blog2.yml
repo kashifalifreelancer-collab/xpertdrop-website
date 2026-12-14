@@ -1,0 +1,22 @@
+name: Temporary unzip blog2
+on:
+  push:
+    paths:
+      - 'xpertdrop-blog2-2026-12-14.zip'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip and remove archive and workflow
+        run: |
+          unzip -o xpertdrop-blog2-2026-12-14.zip
+          rm xpertdrop-blog2-2026-12-14.zip
+          rm .github/workflows/unzip-blog2.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy blog2 2026-12-14"
+          git push
