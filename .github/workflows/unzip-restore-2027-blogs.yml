@@ -1,0 +1,21 @@
+name: Temporary unzip restore 2027 blogs
+on:
+  push:
+    paths:
+      - 'xpertdrop-restore-2027-blogs.zip'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o xpertdrop-restore-2027-blogs.zip
+          rm xpertdrop-restore-2027-blogs.zip
+          rm .github/workflows/unzip-restore-2027-blogs.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy restore 2027 blogs"
+          git push
