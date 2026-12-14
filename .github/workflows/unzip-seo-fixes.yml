@@ -1,0 +1,66 @@
+name: Unzip SEO fixes
+on:
+  push:
+    paths:
+      - 'xpertdrop-seo-fixes-2026-12-14.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip preserving structure
+        run: |
+          python3 - <<'PY'
+          import os, zipfile, pathlib
+          zpath = 'xpertdrop-seo-fixes-2026-12-14.zip'
+          if not os.path.exists(zpath):
+              print('Zip not found, nothing to do')
+              raise SystemExit(0)
+          with zipfile.ZipFile(zpath) as z:
+              names = [n for n in z.namelist() if not n.startswith('__MACOSX/') and not n.endswith('.DS_Store')]
+              print('Entries in zip:')
+              for n in names:
+                  print(' ', n)
+              tops = {n.split('/')[0] for n in names if n.strip('/')}
+              prefix = ''
+              if len(tops) == 1:
+                  top = next(iter(tops))
+                  markers = {top + '/robots.txt', top + '/index.html', top + '/favicon.ico'}
+                  if not os.path.exists(top) and markers.intersection(names):
+                      prefix = top + '/'
+                      print('Stripping single wrapper folder:', prefix)
+              for info in z.infolist():
+                  name = info.filename
+                  if name.startswith('__MACOSX/') or name.endswith('.DS_Store'):
+                      continue
+                  rel = name[len(prefix):] if prefix and name.startswith(prefix) else name
+                  if not rel or rel.endswith('/'):
+                      continue
+                  dest = pathlib.Path(rel)
+                  if dest.is_absolute() or '..' in dest.parts:
+                      print('Skipping unsafe path', name)
+                      continue
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(info) as src, open(dest, 'wb') as out:
+                      out.write(src.read())
+                  print('Extracted', rel)
+          os.remove(zpath)
+          wf = pathlib.Path('.github/workflows/unzip-seo-fixes.yml')
+          if wf.exists():
+              wf.unlink()
+          PY
+      - name: Commit extracted files to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Deploy SEO fixes 2026-12-14"
+            git push
+          fi
