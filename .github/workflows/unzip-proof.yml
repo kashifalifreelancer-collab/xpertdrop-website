@@ -1,0 +1,23 @@
+name: Unzip proof
+on:
+  push:
+    branches: [main]
+    paths: [xpertdrop-proof-2026-12-16.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -o xpertdrop-proof-2026-12-16.zip -d .
+          rm xpertdrop-proof-2026-12-16.zip
+          rm .github/workflows/unzip-proof.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish Live Store Proof section"
+          git push
