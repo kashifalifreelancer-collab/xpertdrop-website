@@ -1,0 +1,48 @@
+name: Publish blogs 2026-12-20
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-blogs-2026-12-20b.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and publish blogs
+        run: |
+          python3 - <<'PY'
+          import zipfile,os,shutil,pathlib
+          slugs=['hire-ebay-consultant','amazon-ppc-audit-checklist','ebay-item-specifics-optimization']
+          with zipfile.ZipFile('xpertdrop-blogs-2026-12-20.zip') as f:
+              print(f.namelist()); f.extractall('/tmp/blogs')
+          for root,dirs,files in os.walk('/tmp/blogs'):
+              for s in slugs:
+                  if os.path.basename(root)==s and 'index.html' in files:
+                      dst=pathlib.Path('blog')/s
+                      if dst.exists(): shutil.rmtree(dst)
+                      shutil.copytree(root,dst)
+              if os.path.basename(root)=='assets':
+                  shutil.copytree(root,'assets',dirs_exist_ok=True)
+          for s in slugs:
+              p=pathlib.Path('blog')/s/'index.html'; print(s,p.exists()); assert p.exists(),s
+          sm=pathlib.Path('sitemap.xml'); t=sm.read_text()
+          for s in slugs:
+              u=f'https://xpertdrop.com/blog/{s}/'
+              if u not in t: t=t.replace('</urlset>',f'  <url><loc>{u}</loc><lastmod>2026-12-20</lastmod></url>\n</urlset>')
+          sm.write_text(t)
+          bi=pathlib.Path('blog/index.html'); h=bi.read_text()
+          for s in slugs:
+              if f'/blog/{s}/' not in h:
+                  title=s.replace('-',' ').title()
+                  card=f'<article class="blog-card"><a href="/blog/{s}/"><div class="blog-card-body"><span class="blog-cat">Guide</span><h3>{title}</h3><p>Read the full guide.</p><span class="blog-meta">Dec 20, 2026</span></div></a></article>'
+                  h=h.replace('<div class="blog-grid">','<div class="blog-grid">\n'+card,1)
+          bi.write_text(h)
+          PY
+      - name: Commit published blogs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add blog sitemap.xml assets
+          git diff --cached --quiet && echo 'no changes' || (git commit -m 'Publish 3 blogs 2026-12-20' && git push)
