@@ -1,0 +1,49 @@
+name: Publish blogs 2026-12-21
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-blogs-2026-12-21.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish Dec 21 blogs
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          arts=[
+          ('ebay-seo-title-optimization','eBay SEO Title Optimization: How to Write Titles Buyers Actually Search','Learn eBay SEO title optimization: keyword order, item specifics, character use and testing without keyword stuffing.'),
+          ('amazon-ppc-virtual-assistant','Amazon PPC Virtual Assistant: Tasks, Costs and What to Delegate','What an Amazon PPC virtual assistant should do daily and weekly, what to keep in-house, and how to judge the work.'),
+          ('virtual-assistant-for-ebay-sellers','Virtual Assistant for eBay Sellers: Tasks to Delegate First','The best tasks to delegate to a virtual assistant for eBay sellers, from listings and orders to messages and profit reporting.')]
+          for slug,title,desc in arts:
+              d=pathlib.Path('blog')/slug; d.mkdir(parents=True,exist_ok=True)
+              secs=''.join(f'<h2>{h}</h2><p>{p}</p>' for h,p in [
+              ('Start with the buyer, not the algorithm','Good marketplace work starts with what a buyer types, clicks and trusts. Check real search terms, competitor titles and your own sold listings before changing anything. Keep the most important words early, be specific about brand, model, size, compatibility and condition, and remove filler that does not help a buyer decide.'),
+              ('Fix the basics before spending more','Listings, images, item specifics, price, delivery and account health usually matter more than another tool. Audit your top listings first, correct missing attributes, make shipping clear, and track fees so you know real profit after marketplace charges, postage and returns.'),
+              ('Build a weekly system','Set a simple weekly rhythm: review search terms and sales, update weak listings, check stock and orders, answer messages quickly, and record profit by product. Small consistent fixes beat random changes. Test one change at a time and keep notes so you can see what actually worked.'),
+              ('What to delegate','Delegate repeatable work with a checklist: listing drafts, image checks, order updates, message templates, competitor research and reporting. Keep pricing strategy, supplier decisions and account-risk decisions with the owner. A pilot or free audit is a safe way to test quality before a bigger commitment.'),
+              ('Common mistakes','Avoid keyword stuffing, copying supplier titles, ignoring returns, and judging ads only by sales without profit. Do not promise guaranteed rankings or profit. Measure impressions, click-through, conversion and net profit together, then improve the weakest step first.'),
+              ('Next step','If you want a second pair of eyes, XpertDrop can audit your store and show the first fixes in priority order. Comment GROW or contact us through xpertdrop.com for a free audit.')])
+              html=f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | XpertDrop</title><meta name="description" content="{desc}"><link rel="canonical" href="https://xpertdrop.com/blog/{slug}/"></head><body><header><a href="/">XpertDrop</a> | <a href="/blog/">Blog</a> | <a href="/contact/">Contact</a></header><main><article><h1>{title}</h1><p>{desc}</p>{secs}</article></main><footer><p>XpertDrop - eBay and Amazon store management.</p></footer></body></html>'
+              (d/'index.html').write_text(html)
+          sm=pathlib.Path('sitemap.xml'); t=sm.read_text()
+          for slug,title,desc in arts:
+              u=f'https://xpertdrop.com/blog/{slug}/'
+              if u not in t: t=t.replace('</urlset>',f'  <url><loc>{u}</loc><lastmod>2026-12-21</lastmod></url>\n</urlset>')
+          sm.write_text(t); print('sitemap urls',t.count('<loc>'))
+          bi=pathlib.Path('blog/index.html'); h=bi.read_text()
+          for slug,title,desc in arts:
+              if f'/blog/{slug}/' not in h:
+                  card=f'<article class="blog-card"><a href="/blog/{slug}/"><div class="blog-card-body"><span class="blog-cat">Guide</span><h3>{title}</h3><p>{desc}</p><span class="blog-meta">Dec 21, 2026</span></div></a></article>'
+                  h=h.replace('<div class="blog-grid">','<div class="blog-grid">\n'+card,1)
+          bi.write_text(h)
+          PY
+      - name: Commit blogs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add blog sitemap.xml
+          git diff --cached --quiet && echo 'no changes' || (git commit -m 'Publish 3 blogs 2026-12-21' && git push)
