@@ -1,0 +1,23 @@
+name: Deploy tools.cafe badge 2026-12-26
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-badge-2026-12-26.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip badge update
+        run: |
+          unzip -o xpertdrop-badge.zip
+          rm -f xpertdrop-badge.zip
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy tools.cafe badge index.html" || echo "Nothing to commit"
+          git push
