@@ -1,0 +1,23 @@
+name: Publish blogs 2026-12-28
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-blogs-2026-12-28.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip blog package over repo root
+        run: |
+          unzip -o xpertdrop-blogs-2026-12-28.zip
+          rm -f xpertdrop-blogs-2026-12-28.zip
+      - name: Commit published blogs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "publish blogs 2026-12-27 and 2026-12-28" || echo "nothing to commit"
+          git push
