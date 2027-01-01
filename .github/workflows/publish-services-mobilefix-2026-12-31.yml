@@ -1,0 +1,28 @@
+name: Publish services mobilefix 2026-12-31
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-services-mobilefix-2026-12-31.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Unpack services mobilefix package
+        run: |
+          unzip -o xpertdrop-services-mobilefix-2026-12-31.zip
+          rm -f xpertdrop-services-mobilefix-2026-12-31.zip
+          git status --short
+      - name: Commit published services mobilefix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Publish services mobilefix 2026-12-31"
+          git push
