@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://www.xpertdrop.com/blog/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -501,4 +501,22 @@
   <url><loc>https://www.xpertdrop.com/services/etsy-shop-management/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.xpertdrop.com/services/ai-automation/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.xpertdrop.com/services/tiktok-shop-management/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://www.xpertdrop.com/blog/ebay-selling-limits-new-sellers/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.xpertdrop.com/blog/etsy-shop-management-services/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.xpertdrop.com/blog/ai-automation-for-ebay-sellers/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
