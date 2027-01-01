@@ -498,4 +498,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://www.xpertdrop.com/services/etsy-shop-management/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.xpertdrop.com/services/ai-automation/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.xpertdrop.com/services/tiktok-shop-management/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
