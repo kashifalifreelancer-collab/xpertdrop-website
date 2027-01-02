@@ -1,0 +1,28 @@
+name: Publish blogs 2027-01-02
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-blogs-2027-01-02.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Unpack blogs package
+        run: |
+          unzip -o xpertdrop-blogs-2027-01-02.zip
+          rm -f xpertdrop-blogs-2027-01-02.zip
+          git status --short
+      - name: Commit published blogs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Publish blogs 2027-01-02"
+          git push
